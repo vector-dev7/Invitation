@@ -1,4 +1,12 @@
 /* Botanical detail and warmer section contrast, using the original card artwork. */
+.hero > picture, .entrance > picture { position: absolute; inset: 0; pointer-events: none; }
+
+/* A shaded silk tassel, with a single silhouette instead of a striped rectangle. */
+.tassel-button { padding: 0 20px 10px; min-height: 126px; }
+.tassel-art { display: block; width: 56px; height: 116px; overflow: visible; flex-shrink: 0; pointer-events: none; transform-origin: 50% 0; animation: tassel-swing 5s ease-in-out infinite; filter: drop-shadow(1px 3px 2px #8f6c2d24); }
+.tassel-button:hover .tassel-art { animation-play-state: paused; }
+.tassel-button:active .tassel-art { transform: translateY(3px); animation-play-state: paused; }
+@keyframes tassel-swing { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 
 /* Page lines belong on the exposed edge, never beneath the deity. */
 .book-pages {
@@ -165,3 +173,35 @@
   .contact-links a { font-size: 10px; padding: 9px; }
   .closing-flower { opacity: .55; }
 }
+
+/* Desktop bouquets share one scale and baseline, rather than filling the viewport edges. */
+@media(min-width:701px) {
+  .entrance-flower-left, .entrance-flower-right {
+    width: clamp(150px, 17vw, 220px);
+    height: min(63vh, 550px);
+    max-height: none;
+    bottom: 25px;
+    object-fit: cover;
+    object-position: left bottom;
+    opacity: .8;
+    mask-image: linear-gradient(to right,transparent,#000 15%,#000 38%,transparent 98%),linear-gradient(to bottom,transparent,#000 22%,#000 88%,transparent);
+    mask-composite: intersect;
+  }
+  .entrance-flower-left { left: max(24px,calc(50% - 600px)); transform: none; }
+  .entrance-flower-right { right: max(24px,calc(50% - 600px)); transform: scaleX(-1); }
+  .hero-flower-left, .hero-flower-right {
+    width: clamp(125px,15vw,195px);
+    height: min(72%,540px);
+    bottom: 24px;
+    object-fit: cover;
+    object-position: left bottom;
+    opacity: .88;
+    mask-image: linear-gradient(to right,transparent,#000 15%,#000 38%,transparent 98%),linear-gradient(to bottom,transparent,#000 22%,#000 88%,transparent);
+    mask-composite: intersect;
+  }
+  .hero-flower-left { left: max(12px,calc(50% - 540px)); }
+  .hero-flower-right { right: max(12px,calc(50% - 540px)); transform: scaleX(-1); }
+  .date-lotus { right: max(20px,calc(50% - 490px)); bottom: 28px; width: 120px; height: 285px; object-fit: cover; object-position: bottom; opacity: .5; mask-image: linear-gradient(to left,#000 45%,transparent),linear-gradient(to bottom,transparent,#000 35%,#000 88%,transparent); }
+  .closing-flower { left: max(24px,calc(50% - 495px)); bottom: 45px; width: 140px; height: 300px; object-fit: cover; object-position: left bottom; opacity: .5; mask-image: linear-gradient(to right,#000 35%,transparent),linear-gradient(to bottom,transparent,#000 28%,#000 88%,transparent); }
+}
+
