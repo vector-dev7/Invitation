@@ -1,0 +1,167 @@
+/* Botanical detail and warmer section contrast, using the original card artwork. */
+
+/* Page lines belong on the exposed edge, never beneath the deity. */
+.book-pages {
+  background: radial-gradient(ellipse at 50% 40%, #fff8e4, #efdfb9);
+  box-shadow: inset 0 0 0 1px #cfb17d, inset -9px 0 0 #f4e7ca;
+}
+.book-pages::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 0;
+  bottom: 4px;
+  width: 7px;
+  border-radius: 0 5px 5px 0;
+  background: repeating-linear-gradient(90deg, #e0cc9e 0 1px, #fff8e7 1px 3px);
+}
+.book-pages img {
+  width: 95px;
+  clip-path: ellipse(46% 45% at 50% 56%);
+  mix-blend-mode: multiply;
+}
+.book.opening .book-cover { opacity: 1; }
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 17px 17px;
+  height: 75px;
+  opacity: .14;
+  pointer-events: none;
+  background: url('assets/lotus-mark.svg') left bottom / 58px auto no-repeat,
+              url('assets/lotus-mark.svg') right bottom / 58px auto no-repeat;
+}
+.cover-ganesh, .ganesh, .book-pages img { isolation: isolate; }
+.hero-content > .ganesh { width: 85px; }
+.hero-content { padding-top: 0; }
+.hero { background: radial-gradient(ellipse at 50% 40%, #fffbed 5%, #fbefd5 66%, #f0dfb8 115%); }
+.hero-outline { border-color: #b889407a; }
+.hero .hero-outline::after { border-color: #b8894038; }
+.hero-flower { opacity: .95; }
+
+.section-lotus { position: absolute; pointer-events: none; mix-blend-mode: multiply; }
+.date-section {
+  min-height: 0;
+  padding-top: 85px;
+  padding-bottom: 65px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 15% 50%, #ecdfbc66, transparent 55%),
+              linear-gradient(180deg, #f8ecd1, #fff6e2 65%, #f9edd4);
+}
+.date-section::before, .date-section::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 84px;
+  bottom: 66px;
+  width: 43px;
+  border-top: 1px solid #bb925850;
+  border-bottom: 1px solid #bb925850;
+}
+.date-section::before { left: max(24px, calc(50% - 500px)); border-left: 1px solid #bb925850; }
+.date-section::after { right: max(24px, calc(50% - 500px)); border-right: 1px solid #bb925850; }
+.date-lotus {
+  right: max(-16px, calc(50% - 570px));
+  bottom: -90px;
+  width: 160px;
+  opacity: .7;
+  mask-image: linear-gradient(to left,#000 55%,transparent), linear-gradient(to bottom,transparent,#000 25%);
+  mask-composite: intersect;
+}
+.date-section > :not(.section-lotus) { position: relative; z-index: 1; }
+.date-section .section-intro { margin-bottom: 36px; }
+.scroll-paper { background: linear-gradient(90deg,#e6d1a5,#fff6dc 12%,#fff8e5 50%,#fff3d4 88%,#e6d1a5); }
+.scroll-inner::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  background: url('assets/lotus-mark.svg') left top / 30px auto no-repeat,
+              url('assets/lotus-mark.svg') right bottom / 30px auto no-repeat;
+  opacity: .3;
+  pointer-events: none;
+}
+.date-extras { padding: 10px 0 0; }
+.countdown { width: max-content; max-width: 100%; margin: 22px auto 28px; padding: 18px 22px; background: #e7dcc052; border-top: 1px solid #c8a26566; border-bottom: 1px solid #c8a26566; }
+.countdown-item strong { color: #806737; }
+
+.family-section { padding-top: 45px; }
+.family-panel {
+  padding: 63px 80px 55px;
+  border-radius: 160px 160px 4px 4px / 70px 70px 4px 4px;
+  background: radial-gradient(ellipse at top,#fffbee 0%,#fbefd6 70%);
+  box-shadow: 0 18px 50px #7963300a;
+  overflow: hidden;
+}
+.family-panel::after { border-radius: inherit; }
+.family-panel > :not(img) { position: relative; z-index: 1; }
+.family-panel .family-message { padding: 20px 10px; margin: 20px 0; border-top: 1px solid #bc975b38; border-bottom: 1px solid #bc975b38; }
+.family-lotus { position: absolute; bottom: -57px; left: -20px; width: 140px; mix-blend-mode: multiply; opacity: .57; pointer-events: none; mask-image: linear-gradient(to right,#000 30%,transparent),linear-gradient(to bottom,transparent,#000 35%); mask-composite: intersect; }
+
+.programme-section { padding-top: 15px; padding-bottom: 85px; }
+.event-card {
+  max-width: 650px;
+  padding: 45px 40px 42px;
+  color: #fff3d8;
+  border-color: #bfa475;
+  border-radius: 160px 160px 8px 8px;
+  background: radial-gradient(ellipse at 50% 0%, #7d8964, transparent 65%),
+              linear-gradient(140deg, #536348, #465b44 55%, #394e3d);
+  box-shadow: 0 18px 35px #48533d20;
+}
+.event-card::before { border-color: #dec38a8a; inset: 11px; }
+.event-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 24px 24px;
+  height: 95px;
+  pointer-events: none;
+  opacity: .17;
+  background: url('assets/lotus-mark.svg') left bottom / 75px no-repeat,
+              url('assets/lotus-mark.svg') right bottom / 75px no-repeat;
+}
+.event-card .eyebrow { color: #e5d7b3; }
+.event-motif { width: 150px; height: 110px; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20160%22%20fill%3D%22none%22%20stroke%3D%22%23e6c88c%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%22110%22%20cy%3D%22112%22%20rx%3D%2280%22%20ry%3D%2228%22%20fill%3D%22%23d5bb80%22%20fill-opacity%3D%22.08%22%2F%3E%3Cellipse%20cx%3D%22110%22%20cy%3D%22109%22%20rx%3D%2271%22%20ry%3D%2222%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M80%20105c2-13%2013-23%2030-23s28%2010%2030%2023%22%20fill%3D%22%23f2e5bf%22%20fill-opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22m94%2099%203-2m6-4%203-2m7%204%203-2m7%206%203-2m-23%206%203-2m8%203%203-2%22%2F%3E%3Cpath%20d%3D%22M41%2078c0%2012%206%2019%2018%2019s18-7%2018-19%22%20fill%3D%22%23aa8250%22%20fill-opacity%3D%22.3%22%2F%3E%3Cellipse%20cx%3D%2259%22%20cy%3D%2278%22%20rx%3D%2218%22%20ry%3D%226%22%20fill%3D%22%23be9162%22%20fill-opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M83%2069c0%2012%206%2019%2018%2019s18-7%2018-19%22%20fill%3D%22%23d8af66%22%20fill-opacity%3D%22.25%22%2F%3E%3Cellipse%20cx%3D%22101%22%20cy%3D%2269%22%20rx%3D%2218%22%20ry%3D%226%22%20fill%3D%22%23d5b278%22%20fill-opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M125%2071c0%2012%206%2019%2018%2019s18-7%2018-19%22%20fill%3D%22%23bfa56d%22%20fill-opacity%3D%22.25%22%2F%3E%3Cellipse%20cx%3D%22143%22%20cy%3D%2271%22%20rx%3D%2218%22%20ry%3D%226%22%20fill%3D%22%23b4bc85%22%20fill-opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M160%2087c0%209%204%2014%2013%2014s13-5%2013-14%22%20fill%3D%22%23d8af66%22%20fill-opacity%3D%22.25%22%2F%3E%3Cellipse%20cx%3D%22173%22%20cy%3D%2287%22%20rx%3D%2213%22%20ry%3D%225%22%2F%3E%3Cg%20stroke-width%3D%221%22%20opacity%3D%22.65%22%3E%3Cpath%20d%3D%22M58%2062c-6-8%207-11%201-19m43%2010c-6-8%207-11%201-19m40%2020c-6-8%207-11%201-19M110%2015v8m-4-4h8m-66%2015v6m-3-3h6m123-12v7m-3-3h6M20%20110C2%2091%2010%2069%2025%2057M21%20109C6%20101%204%2088%208%2081M22%2097C34%2087%2036%2073%2032%2064M200%20110c18-19%2010-41-5-53m4%2052c15-8%2017-21%2013-28m-14%2016c-12-10-14-24-10-33M91%20148h38m-27%204h16%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); margin-bottom: 21px; }
+.event-card h3 { font-size: 41px; margin: 15px 0 21px; color: #fff1d2; }
+.event-time { color: #f0cf91; font-size: 31px; }
+.event-venue { color: #e1dcc5; font-size: 12px; }
+.event-description { color: #f4e9cf; padding-top: 19px; border-top: 1px solid #e4cc9645; max-width: 320px; }
+.programme-note { margin-top: 28px; }
+.location-section { background: radial-gradient(ellipse at top right,#dddcc277,transparent 65%),#ebe9d880; border-top: 1px solid #b6b28a40; border-bottom: 1px solid #b6b28a40; }
+.map-illustration { box-shadow: 0 12px 30px #56654112; border: 1px solid #aaa37a80; }
+.map-caption { background: #f9f2dc; }
+.closing-section { background: radial-gradient(ellipse at 50% 70%,#fff8e8 0%,transparent 70%); }
+.closing-section::before { content: ""; position: absolute; top: 48px; bottom: 40px; left: max(18px,calc(50% - 510px)); right: max(18px,calc(50% - 510px)); border: 1px solid #bb965640; border-radius: 4px 4px 120px 120px / 4px 4px 45px 45px; pointer-events: none; }
+.closing-flower { opacity: .8; }
+.contact-links a { background: #eee5cf88; padding: 10px 12px; border: 1px solid #bc975b55; border-radius: 20px; transition: background .2s; }
+.contact-links a:hover { background: #e6d9bb; }
+
+@media(max-width:700px) {
+  .hero-content > .ganesh { width: 70px; }
+  .hero-flower-left { opacity: .85; }
+  .hero-flower-right { opacity: .85; }
+  .date-section { padding-top: 60px; padding-bottom: 42px; }
+  .date-section::before,.date-section::after { top: 53px; bottom: 43px; width: 15px; }
+  .date-section::before { left: 12px; }.date-section::after { right: 12px; }
+  .date-lotus { width: 93px; bottom: -66px; right: -14px; opacity: .55; }
+  .countdown { gap: 12px; padding: 16px 13px; }
+  .countdown-item { min-width: 42px; }
+  .family-section { padding-top: 32px; padding-bottom: 57px; }
+  .family-panel { padding: 43px 22px 35px; border-radius: 95px 95px 4px 4px / 45px 45px 4px 4px; }
+  .family-panel .eyebrow { font-size: 7px; letter-spacing: .13em; }
+  .family-panel h2 { font-size: 31px; }
+  .family-panel strong { font-size: 22px; }
+  .family-panel .family-message { padding: 18px 0; }
+  .family-lotus { width: 90px; bottom: -30px; opacity: .55; }
+  .programme-section { padding-bottom: 60px; }
+  .event-card { padding: 34px 25px 33px; border-radius: 110px 110px 7px 7px; }
+  .event-card h3 { font-size: 32px; }
+  .event-motif { width: 125px; height: 95px; margin-bottom: 18px; }
+  .event-card .eyebrow { font-size: 8px; letter-spacing: .13em; }
+  .event-description { font-size: 15px; }
+  .closing-section { padding: 70px 27px 48px; }
+  .closing-section::before { top: 30px; bottom: 25px; left: 12px; right: 12px; }
+  .closing-content h2 { font-size: 32px; }
+  .contact-links { gap: 8px; }
+  .contact-links a { font-size: 10px; padding: 9px; }
+  .closing-flower { opacity: .55; }
+}
