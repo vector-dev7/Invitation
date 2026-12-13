@@ -26,7 +26,7 @@
         <span class="cover-rule"></span><span class="cover-arch"></span>
         <img class="cover-ganesh" src="assets/ganesh.png" alt="">
         <span class="tiny-label cover-blessing" lang="hi">शुभ विवाह</span>
-        <span class="cover-names">Shwetik<span>&</span>Tanuj</span>
+        <span class="cover-names couple-script">Shwetik<span>&</span>Tanuj</span>
         <span class="cover-line"></span><span class="tiny-label cover-date" id="cover-date">24 JANUARY 2027</span>
         <span class="cover-lotus" aria-hidden="true">❧</span>
       </span>
@@ -35,7 +35,15 @@
   </section>
 
   <main id="invitation" inert aria-hidden="true">
-    <header class="topbar"><a class="monogram" href="#home" aria-label="Shwetik and Tanuj, back to top">S<span>&</span>T</a><a class="topbar-label" href="#programme">A CELEBRATION OF TOGETHERNESS</a><button class="text-button" id="replay">Replay <span aria-hidden="true">↻</span></button></header>
+    <header class="topbar">
+      <a class="monogram" href="#home" aria-label="Shwetik and Tanuj, back to top">S<span>&</span>T</a>
+      <a class="topbar-label" href="#programme">A CELEBRATION OF TOGETHERNESS</a>
+      <div class="topbar-actions">
+        <button class="text-button" id="music-toggle" type="button"><span aria-hidden="true">♫</span> <span id="music-label">Play music</span></button>
+        <button class="text-button" id="replay" type="button">Replay <span aria-hidden="true">↻</span></button>
+      </div>
+    </header>
+    <audio id="invitation-music" src="assets/invitation-music.m4a" preload="none" loop></audio>
     <section class="hero section" id="home" aria-labelledby="couple-heading">
       <div class="hero-outline" aria-hidden="true"></div>
       <img class="hero-flower hero-flower-left" src="assets/lotus-left.png" alt="" aria-hidden="true">
@@ -45,7 +53,7 @@
         <p class="blessing" lang="hi">जय भलेई माता, जय शीतला माता</p>
         <div class="ornament" aria-hidden="true"><span>❧</span></div>
         <p class="tiny-label intro-label">WITH THE BLESSINGS OF OUR FAMILIES</p>
-        <h1 id="couple-heading"><span class="name name-bride">Shwetik</span><span class="couple-and">&</span><span class="name name-groom">Tanuj</span></h1>
+        <h1 id="couple-heading"><span class="name name-bride couple-script">Shwetik</span><span class="couple-and">&</span><span class="name name-groom couple-script">Tanuj</span></h1>
         <p class="hero-invitation">Two hearts. One beautiful beginning.</p>
         <p class="hero-event" id="hero-event">Programme of Dham</p>
         <p class="hero-date" id="hero-date">24 January 2027 <span>·</span> Chamba, Himachal Pradesh</p>
@@ -61,35 +69,32 @@
         <div class="scroll-paper" id="scroll-paper" aria-hidden="true">
           <div class="scroll-inner"><span class="scroll-motif" aria-hidden="true">❧</span><span class="tiny-label" id="date-weekday">SUNDAY</span><span class="date-number" id="date-number">24</span><span class="date-month" id="date-month">January</span><span class="date-year" id="date-year">2 0 2 7</span><span class="date-rule"></span><span class="scroll-event" id="scroll-event">Programme of Dham</span><span class="scroll-time" id="scroll-time">1:00 p.m. · Bhalei Mandir Temple</span></div>
         </div>
-        <div class="scroll-bottom"><div class="scroll-rod" aria-hidden="true"></div><button class="tassel-button" id="reveal-date" aria-label="Pull down or tap to reveal the date" aria-expanded="false"><svg class="tassel-art" viewBox="0 0 64 132" aria-hidden="true" focusable="false"><defs><linearGradient id="silk-gold"><stop stop-color="#9c6c2d"/><stop offset=".24" stop-color="#dbb268"/><stop offset=".46" stop-color="#f5dda1"/><stop offset=".65" stop-color="#dab16a"/><stop offset="1" stop-color="#98682e"/></linearGradient><radialGradient id="tassel-knot" cx="35%" cy="28%" r="75%"><stop stop-color="#ecc0a5"/><stop offset=".45" stop-color="#bc8568"/><stop offset="1" stop-color="#86543e"/></radialGradient><linearGradient id="tassel-cord-gold"><stop stop-color="#e4c487"/><stop offset="1" stop-color="#a5773b"/></linearGradient></defs><path d="M31 0v34q-7 6 0 12 7-6 2-12V0" fill="none" stroke="url(#tassel-cord-gold)" stroke-width="1.7"/><ellipse cx="32" cy="51" rx="9" ry="10" fill="url(#tassel-knot)"/><path d="M24 64c0 20-4 36-9 51 9 10 25 10 34 0-5-15-9-31-9-51Z" fill="url(#silk-gold)"/><path d="M24 65c1 21-1 35-5 49m10-48c1 23 0 38-1 53m7-53c-1 23 0 38 1 53m4-54c-1 21 1 35 5 49" fill="none" stroke="#94703b" stroke-opacity=".2" stroke-width="1.1"/><path d="M23 60q9-4 18 0v7q-9 3-18 0Z" fill="url(#silk-gold)" stroke="#b08a4e" stroke-width=".6"/><path d="M24 61q8-2 16 0" fill="none" stroke="#fff0c7" stroke-opacity=".7"/><path d="M17 115q15 9 30 0" fill="none" stroke="#e9c98a" stroke-width="2"/><path d="m18 118-1 6m5-4-1 7m6-5v7m5-7v8m5-8v7m5-9 1 7m3-9 1 6" stroke="url(#silk-gold)" stroke-width="2.3" stroke-linecap="round"/></svg></button></div>
-        <p class="pull-hint tiny-label" id="pull-hint">PULL THE TASSEL, OR TAP TO REVEAL</p>
+        <div class="scroll-bottom"><div class="scroll-rod" aria-hidden="true"></div><button class="tassel-button" id="reveal-date" aria-label="Pull down or tap to reveal the date" aria-controls="scroll-paper" aria-expanded="false"><svg class="tassel-art" viewBox="0 0 64 132" aria-hidden="true" focusable="false"><defs><linearGradient id="silk-gold"><stop stop-color="#9c6c2d"/><stop offset=".24" stop-color="#dbb268"/><stop offset=".46" stop-color="#f5dda1"/><stop offset=".65" stop-color="#dab16a"/><stop offset="1" stop-color="#98682e"/></linearGradient><radialGradient id="tassel-knot" cx="35%" cy="28%" r="75%"><stop stop-color="#ecc0a5"/><stop offset=".45" stop-color="#bc8568"/><stop offset="1" stop-color="#86543e"/></radialGradient><linearGradient id="tassel-cord-gold"><stop stop-color="#e4c487"/><stop offset="1" stop-color="#a5773b"/></linearGradient></defs><path d="M31 0v34q-7 6 0 12 7-6 2-12V0" fill="none" stroke="url(#tassel-cord-gold)" stroke-width="1.7"/><ellipse cx="32" cy="51" rx="9" ry="10" fill="url(#tassel-knot)"/><path d="M24 64c0 20-4 36-9 51 9 10 25 10 34 0-5-15-9-31-9-51Z" fill="url(#silk-gold)"/><path d="M24 65c1 21-1 35-5 49m10-48c1 23 0 38-1 53m7-53c-1 23 0 38 1 53m4-54c-1 21 1 35 5 49" fill="none" stroke="#94703b" stroke-opacity=".2" stroke-width="1.1"/><path d="M23 60q9-4 18 0v7q-9 3-18 0Z" fill="url(#silk-gold)" stroke="#b08a4e" stroke-width=".6"/><path d="M24 61q8-2 16 0" fill="none" stroke="#fff0c7" stroke-opacity=".7"/><path d="M17 115q15 9 30 0" fill="none" stroke="#e9c98a" stroke-width="2"/><path d="m18 118-1 6m5-4-1 7m6-5v7m5-7v8m5-8v7m5-9 1 7m3-9 1 6" stroke="url(#silk-gold)" stroke-width="2.3" stroke-linecap="round"/></svg></button></div>
+        <button class="pull-hint tiny-label" id="pull-hint" type="button" aria-controls="scroll-paper" aria-expanded="false">
+          <svg viewBox="0 0 24 30" width="22" height="27" aria-hidden="true" focusable="false">
+            <path d="M11 3c-3 5-2 10 1 14 2 3 2 6 1 9m-6-4 6 5 5-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="pull-hint-label">Pull the tassel</span>
+          <small>or tap to reveal the date</small>
+        </button>
       </div>
       <div class="date-extras" id="date-extras" hidden><p class="countdown-title" id="countdown-title">Counting the moments until we celebrate</p><div class="countdown" id="countdown" role="timer" aria-label="Time until the celebration"></div><button class="button button-outline" id="calendar"><span aria-hidden="true">▦</span> Add to calendar</button></div>
     </section>
 
-    <section class="family-section section" aria-labelledby="family-heading"><div class="family-panel reveal"><img class="family-lotus" src="assets/lotus-left.png" alt="" aria-hidden="true"><span class="eyebrow">AN INVITATION FROM THE HEART</span><h2 id="family-heading">Your presence,<br>our greatest blessing.</h2><div class="ornament" aria-hidden="true"><span>❧</span></div><p><strong>Smt. Sheelkamal Sharma</strong><br><span class="family-detail">w/o Late Sh. Madan Kumar Sharma</span></p><p class="family-message">warmly invites you to shower your blessings<br class="desktop-break"> on her daughter <em>Shwetik</em> and <em>Tanuj</em><br class="desktop-break"> as they begin their journey together.</p><p class="family-detail groom-family">Tanuj, son of Smt. Shrestha Devi<br>w/o Late Sh. Satpal Singh Atwal<br>Ghurkari (Matour)</p></div></section>
+    <section class="family-section section" aria-labelledby="family-heading"><div class="family-panel reveal"><img class="family-lotus" src="assets/lotus-left.png" alt="" aria-hidden="true"><span class="eyebrow">AN INVITATION FROM THE HEART</span><h2 id="family-heading">Your presence,<br>our greatest blessing.</h2><div class="ornament" aria-hidden="true"><span>❧</span></div><p><strong>Smt. Sheelkamal Sharma</strong><br><span class="family-detail">w/o Late Sh. Madan Kumar Sharma</span></p><p class="family-message">warmly invites you to shower your blessings<br class="desktop-break"> on her daughter <em class="couple-script">Shwetik</em> and <em class="couple-script">Tanuj</em><br class="desktop-break"> as they begin their journey together.</p><p class="family-detail groom-family"><em class="couple-script">Tanuj</em>, son of Smt. Shrestha Devi<br>w/o Late Sh. Satpal Singh Atwal<br>Ghurkari (Matour)</p></div></section>
 
     <section class="programme-section section" id="programme" aria-labelledby="programme-heading"><div class="section-intro reveal"><span class="eyebrow">LOVE, BLESSINGS & TOGETHERNESS</span><h2 id="programme-heading">The celebration.</h2><p>A table shared. A memory made.</p></div><div class="event-grid" id="event-grid"></div><p class="programme-note reveal" id="programme-note">Join us for Dham, in the company of family and loved ones.</p></section>
 
     <section class="location-section section" id="location" aria-labelledby="location-heading"><div class="section-intro reveal"><span class="eyebrow">MEET US HERE</span><h2 id="location-heading">A place for blessings.</h2></div><div class="location-layout reveal"><a class="map-illustration" id="map-link" href="https://www.google.com/maps/search/?api=1&query=Bhalei+Mata+Temple+Chamba+Himachal+Pradesh" target="_blank" rel="noopener" aria-label="Search for Bhalei Mandir Temple on Google Maps">
-        <span class="map-region">Himachal Pradesh</span>
-        <span class="map-art">
-          <img src="assets/misty-himalayan-temple-path.png" width="1122" height="1402" alt="">
-          <svg class="map-overlay" viewBox="0 0 1122 1402" aria-hidden="true" focusable="false">
-            <path class="map-route" d="M525 1375C710 1228 742 1180 609 1129S655 1029 757 997" fill="none" stroke="#8f642f" stroke-opacity=".48" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 9"/>
-            <g class="map-pin" transform="translate(595 580) scale(1.35)">
-              <path d="M0 0C-22-25-16-41 0-41S22-25 0 0Z" fill="#9c5e40" stroke="#fff3d4" stroke-width="1.5"/>
-              <circle cy="-27" r="5" fill="#fff3d4"/>
-            </g>
-          </svg>
-        </span>
-        <span class="map-caption">Explore the location <span aria-hidden="true">↗</span></span></a><div class="venue-info"><span class="eyebrow">THE VENUE</span><h3 id="venue-name">Bhalei Mandir<br>Temple</h3><p id="venue-address">Distt. Chamba, Himachal Pradesh</p><p class="venue-note" id="venue-note">In the hills, surrounded by blessings.<br>We look forward to welcoming you.</p><a class="button button-solid" id="directions" href="https://www.google.com/maps/search/?api=1&query=Bhalei+Mata+Temple+Chamba+Himachal+Pradesh" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a><button class="text-button copy-button" id="copy-address">Copy venue address <span aria-hidden="true">⧉</span></button><span class="map-note">Map illustration is decorative. Directions open a venue search.</span></div></div></section>
+        <span class="map-region" id="map-region">Himachal Pradesh</span>
+        <img class="venue-photo" id="venue-photo" src="assets/bhalei-mandir-temple.jpg" width="1126" height="1600" loading="lazy" alt="Entrance to Bhalei Mandir Temple">
+        <span class="map-caption">Explore the location <span aria-hidden="true">↗</span></span></a><div class="venue-info"><span class="eyebrow">THE VENUE</span><h3 id="venue-name">Bhalei Mandir<br>Temple</h3><p id="venue-address">Distt. Chamba, Himachal Pradesh</p><p class="venue-note" id="venue-note">In the hills, surrounded by blessings.<br>We look forward to welcoming you.</p><a class="button button-solid" id="directions" href="https://www.google.com/maps/search/?api=1&query=Bhalei+Mata+Temple+Chamba+Himachal+Pradesh" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a><button class="text-button copy-button" id="copy-address">Copy venue address <span aria-hidden="true">⧉</span></button><span class="map-note">Directions open a venue search.</span></div></div></section>
 
-    <section class="closing-section section"><img class="closing-flower" src="assets/lotus-left.png" alt="" aria-hidden="true"><div class="closing-content reveal"><span class="eyebrow">WITH LOVE, THE SHARMA FAMILY</span><h2>Some days are special.<br>This one needs you.</h2><p>We can’t wait to celebrate with you.</p><div class="ornament" aria-hidden="true"><span>❧</span></div><span class="tiny-label">R.S.V.P. · SHARMA FAMILY</span><div class="contact-links" id="contacts"></div><button class="button button-outline" id="view-card">View the original invitation <span aria-hidden="true">↗</span></button><p class="closing-signature">Shwetik <span>&</span> Tanuj</p></div></section>
+    <section class="closing-section section"><img class="closing-flower" src="assets/lotus-left.png" alt="" aria-hidden="true"><div class="closing-content reveal"><span class="eyebrow">WITH LOVE, THE SHARMA FAMILY</span><h2>Some days are special.<br>This one needs you.</h2><p>We can’t wait to celebrate with you.</p><div class="ornament" aria-hidden="true"><span>❧</span></div><h3 class="tiny-label contact-heading">Contact the Sharma family</h3><div class="contact-links" id="contacts"></div><button class="button button-outline" id="view-card">View the original invitation <span aria-hidden="true">↗</span></button><p class="closing-signature couple-script">Shwetik <span>&</span> Tanuj</p></div></section>
     <footer><span>Made with love, for a beautiful beginning.</span><a href="#home">Back to top ↑</a></footer>
   </main>
   <dialog id="card-dialog" aria-labelledby="card-dialog-title"><div class="dialog-header"><h2 id="card-dialog-title">Your invitation</h2><button class="text-button" id="close-card" autofocus>Close ✕</button></div><img id="original-card" src="assets/invitation-dham.jpg" alt="Original printed invitation for Shwetik and Tanuj’s Dham, 24 January 2027 at 1 p.m., Bhalei Mandir Temple, Chamba."></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <noscript><div class="no-script"><h1>Shwetik & Tanuj</h1><p>Programme of Dham · 24 January 2027 · 1:00 p.m.<br>Bhalei Mandir Temple, Distt. Chamba (H.P.)</p><a href="assets/invitation-dham.jpg">View the invitation</a><p>Please enable JavaScript to open the interactive invitation.</p></div></noscript>
+  <noscript><div class="no-script"><h1 class="couple-script">Shwetik &amp; Tanuj</h1><p>Programme of Dham · 24 January 2027 · 1:00 p.m.<br>Bhalei Mandir Temple, Distt. Chamba (H.P.)</p><a href="assets/invitation-dham.jpg">View the invitation</a><p>Please enable JavaScript to open the interactive invitation.</p></div></noscript>
 </body>
 </html>

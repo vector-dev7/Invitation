@@ -22,6 +22,10 @@
   $('programme-note').textContent = data.note;
   $('map-link').href = $('directions').href = mapsURL;
   $('map-link').setAttribute('aria-label', 'Search for ' + data.venue + ' on Google Maps');
+  if (variant === 'wedding') {
+    $('venue-photo').hidden = true;
+    $('map-region').textContent = data.region;
+  }
   $('original-card').src = data.card;
   $('original-card').alt = 'Original invitation for Shwetik and Tanuj. ' + data.title + ', ' + prettyDate + ', ' + data.time + ', ' + data.address + '.';
   document.title = 'Shwetik & Tanuj · ' + data.title;
@@ -37,9 +41,12 @@
     $('event-grid').append(card);
   });
   window.INVITE_DATA.contacts.forEach(number => {
-    const link = document.createElement('a'); link.href = 'tel:+91' + number;
-    link.textContent = number.slice(0,3) + ' ' + number.slice(3,6) + ' ' + number.slice(6);
-    link.setAttribute('aria-label', 'Call Sharma family at ' + number); $('contacts').append(link);
+    const link = document.createElement('a');
+    const displayNumber = '+91 ' + number.slice(0, 5) + ' ' + number.slice(5);
+    link.href = 'tel:+91' + number;
+    link.textContent = displayNumber;
+    link.setAttribute('aria-label', 'Call Sharma family at ' + displayNumber);
+    $('contacts').append(link);
   });
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,8 +61,26 @@
   }, { threshold: .12 }) : null;
   document.querySelectorAll('.reveal').forEach(el => observer ? observer.observe(el) : el.classList.add('visible'));
 
+  const music = $('invitation-music');
+  let musicStarted = false;
+  function playMusic() {
+    music.play().catch(() => {
+      $('music-label').textContent = 'Play music';
+    });
+  }
+  music.addEventListener('play', () => { $('music-label').textContent = 'Pause music'; });
+  music.addEventListener('pause', () => { $('music-label').textContent = 'Play music'; });
+  $('music-toggle').addEventListener('click', () => {
+    if (music.paused) playMusic();
+    else music.pause();
+  });
+
   $('open-book').addEventListener('click', () => {
     if (opened) return; opened=true; $('open-book').classList.add('opening'); $('open-book').disabled=true;
+    if (!musicStarted) {
+      musicStarted = true;
+      playMusic();
+    }
     setTimeout(() => {
       $('invitation').inert=false; $('invitation').setAttribute('aria-hidden','false');
       document.body.classList.remove('is-closed'); document.body.classList.add('has-opened');
@@ -93,7 +118,8 @@
   function revealDate(){
     if(dateRevealed)return;dateRevealed=true;$('scroll-stage').classList.add('unrolled');$('scroll-paper').setAttribute('aria-hidden','false');
     $('reveal-date').setAttribute('aria-expanded','true');$('reveal-date').setAttribute('aria-label','Date revealed: '+prettyDate);
-    $('pull-hint').textContent='WE LOOK FORWARD TO SEEING YOU';
+    $('pull-hint').setAttribute('aria-expanded', 'true');
+    $('pull-hint-label').textContent = 'Date revealed';
     setTimeout(()=>{ $('date-extras').hidden=false;countdown(); if(data.start)countdownTimer=setInterval(countdown,1000);burst(); },reducedMotion?0:1000);
   }
   let startY=null;
@@ -102,6 +128,7 @@
   $('reveal-date').addEventListener('pointerup',()=>{startY=null});
   $('reveal-date').addEventListener('pointercancel',()=>{startY=null});
   $('reveal-date').addEventListener('click',revealDate);
+  $('pull-hint').addEventListener('click', revealDate);
   function toast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3500)}
   $('copy-address').addEventListener('click',async()=>{
     try { if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(data.address)} else {
